@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navbar</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --ink:#1f2d3d;
+      --navy:#0d3b66;
+      --border:#e5e7eb;
+    }
+
+    /* NAV */
+    .px-nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:1050;
+      background:rgba(255,255,255,.85);
+      backdrop-filter:saturate(180%) blur(14px);
+      -webkit-backdrop-filter:saturate(180%) blur(14px);
+      border-bottom:1px solid transparent;
+      transition:.35s;
+    }
+
+    .px-nav.scrolled{
+      background:rgba(255,255,255,.96);
+      border-bottom-color:var(--border);
+      box-shadow:0 4px 30px -20px rgba(31,74,103,.25);
+    }
+
+    .px-nav .navbar-brand img{
+      height:60px;
+      width:auto;
+    }
+
+    .px-nav .nav-link{
+      color:var(--ink);
+      font-weight:500;
+      font-size:1rem;
+      padding:.5rem .9rem!important;
+      margin:0 2px;
+      position:relative;
+      text-decoration:none;
+    }
+
+    .px-nav .nav-link::after{
+      content:"";
+      position:absolute;
+      left:.9rem;
+      right:.9rem;
+      bottom:.35rem;
+      height:1px;
+      background:var(--navy);
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:.35s;
+    }
+
+    .px-nav .nav-link:hover{
+      color:var(--navy);
+    }
+
+    .px-nav .nav-link:hover::after{
+      transform:scaleX(1);
+    }
+
+    .btn-px{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      border-radius:6px;
+      padding:.65rem 1.25rem;
+    }
+
+    .btn-px-primary{
+      background:var(--navy);
+      color:#fff;
+    }
+
+    .btn-px-primary:hover{
+      color:#fff;
+    }
+
+    /* Mobile Menu */
+    .offcanvas{
+      width:60% !important;
+    }
+
+    .offcanvas-body .nav-link{
+      color:var(--ink);
+      font-size:18px;
+      font-weight:500;
+      padding:12px 0;
+    }
+
+    .offcanvas-body .nav-link:hover{
+      color:var(--navy);
+    }
+
+    @media (max-width:991.98px){
+
+      .desktop-menu,
+      .desktop-btn{
+        display:none !important;
+      }
+
+      .menu-toggle{
+        display:block !important;
+      }
+
+      .px-nav .navbar-brand img{
+        height:50px;
+      }
+
+    }
+
+    @media (min-width:992px){
+
+      .menu-toggle{
+        display:none !important;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+<nav id="px-nav" class="px-nav">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+
+    <a class="navbar-brand d-flex align-items-center" href="#hero">
+      <img src="assets/logo.png" alt="Praxent Life Sciences">
+    </a>
+
+    <ul class="nav align-items-center mb-0 desktop-menu">
+      <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#industries">Industries</a></li>
+      <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+      <li class="nav-item"><a class="nav-link" href="case-studies.html">Case Studies</a></li>
+      <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn-px btn-px-primary desktop-btn">
+      Get in Touch <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <button
+      class="btn menu-toggle"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#mobileMenu">
+      <i class="fas fa-bars fa-xl"></i>
+    </button>
+
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+
+  <div class="offcanvas-header">
+    <img src="assets/logo.png" alt="Logo" style="height:45px;">
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <ul class="nav flex-column">
+
+      <li class="nav-item">
+        <a class="nav-link" href="#hero" data-bs-dismiss="offcanvas">Home</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#industries" data-bs-dismiss="offcanvas">Industries</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#solutions" data-bs-dismiss="offcanvas">Solutions</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="case-studies.html">Case Studies</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#about" data-bs-dismiss="offcanvas">About</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#contact" data-bs-dismiss="offcanvas">Contact</a>
+      </li>
+
+      <li class="mt-4">
+        <a href="#contact" class="btn-px btn-px-primary w-100 justify-content-center" data-bs-dismiss="offcanvas">
+          Get in Touch
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
